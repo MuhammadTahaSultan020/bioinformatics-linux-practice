@@ -23,3 +23,4 @@ Hands-on practice covering the Linux/HPC skills needed for bioinformatics and co
 ## Environment
 
 See `environment_clean.yml` for the Conda environment used (Python 3.11, samtools 1.23).
+
