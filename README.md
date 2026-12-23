@@ -1,5 +1,9 @@
 # Bioinformatics Linux Practice
 
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+
+
 Hands-on practice covering the Linux/HPC skills needed for bioinformatics and computational biology work.
 
 ## What's here
@@ -20,7 +24,21 @@ Hands-on practice covering the Linux/HPC skills needed for bioinformatics and co
 - SLURM job scheduling (local single-node practice cluster)
 - Docker: pulling and running BioContainers images, volume mounting
 
+## How to run
+
+```bash
+# Count sequences in the sample FASTA file
+bash count_seqs.sh sample.fasta
+
+# SLURM job scripts (on a SLURM cluster)
+sbatch my_first_job.sh
+sbatch long_job.sh
+```
+
 ## Environment
 
-See `environment_clean.yml` for the Conda environment used (Python 3.11, samtools 1.23).
+Practice was done on WSL2/Ubuntu with Conda/Bioconda environments (Python 3.11, samtools), Docker (BioContainers images), and a local single-node SLURM setup.
 
+---
+
+Part of the bioinformatics portfolio of **Muhammad Taha Sultan** (BS Bioinformatics, Quaid-i-Azam University, Islamabad). More projects: [https://muhammadtahasultan020.github.io](https://muhammadtahasultan020.github.io) · [github.com/MuhammadTahaSultan020](https://github.com/MuhammadTahaSultan020)
