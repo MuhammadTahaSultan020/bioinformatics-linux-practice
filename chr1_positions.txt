@@ -1,3 +1,2 @@
 12345
 67890
-end of chr1 data
