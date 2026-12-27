@@ -1,0 +1,3 @@
+data/sample.fastq
+data/sample.fastq
+data/sample.fastq

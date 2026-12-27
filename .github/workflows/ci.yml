@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run script smoke tests
+        run: ./tests/run_tests.sh
+      - name: ShellCheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck count_seqs.sh scripts/*.sh tests/run_tests.sh \
+                     my_first_job.sh long_job.sh examples/*.sbatch
+      - name: Docker example builds and runs
+        run: |
+          docker build -t linux-practice -f examples/Dockerfile .
+          docker run --rm linux-practice
+          docker run --rm -v "$PWD/data:/data" linux-practice ./count_seqs.sh /data/sample.fasta

@@ -1,0 +1,5 @@
+-rwxr-xr-x hello.sh
+-rw------- private.txt
+hello
+600 private.txt
+755 hello.sh

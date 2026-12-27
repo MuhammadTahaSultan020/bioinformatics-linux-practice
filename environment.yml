@@ -1,0 +1,11 @@
+# Conda environment example from this practice repo.
+# Create with: conda env create -f environment.yml
+# Then:        conda activate linux-practice
+name: linux-practice
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - samtools=1.20
+  - seqtk=1.5
