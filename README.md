@@ -19,7 +19,7 @@ material, not a production tool.
 | FASTA handling (awk) | `scripts/fasta_stats.sh` | Per-sequence length and GC% |
 | FASTQ handling (awk) | `scripts/fastq_qc.sh` | Read count, mean length, mean Phred quality |
 | grep / awk / sed / sort | `scripts/filter_variants.sh` | Extract sorted positions for one chromosome |
-| File permissions | `scripts/permissions_demo.sh` | `chmod 600`/`755`, `ls -l`, `stat`, running an executable |
+| File permissions | `scripts/permissions_demo.sh` | `chmod 600`/`755`, `stat`, running an executable |
 | Processes | `scripts/process_demo.sh` | Background job, PID, `kill -0`, `wait` |
 | SLURM | `my_first_job.sh`, `long_job.sh`, `examples/slurm_count_seqs.sbatch`, `examples/slurm_array.sbatch` | Basic job, longer job, and a job-array example (all executable) |
 | Conda | `environment.yml` | Pinned practice environment (Python 3.11, samtools, seqtk) |

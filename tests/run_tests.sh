@@ -15,14 +15,14 @@ check filter_variants   expected/filter_variants_chr1.out  ./scripts/filter_vari
 check permissions_demo  expected/permissions_demo.out      ./scripts/permissions_demo.sh
 # gzip inputs
 gzip -c data/sample.fasta > /tmp/sample.fasta.gz
-[ "$(./count_seqs.sh /tmp/sample.fasta.gz | tail -1)" = "4" ] && echo "PASS count_seqs_gzip" || { echo "FAIL count_seqs_gzip"; fail=1; }
+if [ "$(./count_seqs.sh /tmp/sample.fasta.gz | tail -1)" = "4" ]; then echo "PASS count_seqs_gzip"; else echo "FAIL count_seqs_gzip"; fail=1; fi
 # process demo
 out="$(./scripts/process_demo.sh)"
-echo "$out" | grep -q "finished with exit code 0" && echo "PASS process_demo" || { echo "FAIL process_demo"; fail=1; }
+if grep -q "finished with exit code 0" <<< "$out"; then echo "PASS process_demo"; else echo "FAIL process_demo"; fail=1; fi
 # error handling: missing file must exit non-zero
 if ./count_seqs.sh no_such_file.fasta 2>/dev/null; then echo "FAIL error_handling"; fail=1; else echo "PASS error_handling"; fi
 # SLURM scripts: syntax + executable bit
 for f in my_first_job.sh long_job.sh examples/slurm_count_seqs.sbatch examples/slurm_array.sbatch; do
-  bash -n "$f" && [ -x "$f" ] && echo "PASS slurm $f" || { echo "FAIL slurm $f"; fail=1; }
+  if bash -n "$f" && [ -x "$f" ]; then echo "PASS slurm $f"; else echo "FAIL slurm $f"; fail=1; fi
 done
 exit $fail
